@@ -12,7 +12,9 @@ TypeScript, Three.js, Rapier, Vite. No framework, no server.
 
 **Saves.** IndexedDB: `auto`, `slot1` to `slot3`, each with a `.bak`. Records carry a checksum and version. To change the format, raise `SAVE_VERSION` and add a step to `MIGRATIONS`. Preferences are in LocalStorage.
 
-**Interface.** Plain DOM. `UI` holds a stack of screens; the game runs when it is empty.
+**Languages.** `setLanguage` swaps the wording of every text table in place. Prompts are fixed when a place is built, so changing language in a game rebuilds the place from the current state, as loading a save does. A place's walls and props never change language.
+
+**Interface.** Plain DOM. `Hud` holds the prompt, goal and thoughts; `Stats` the compass, panel, status and key reminders, fed by `Game.statsView`. While Settings is open over a game, the view and body keep updating so changes show. `UI` holds a stack of screens; the game runs when it is empty.
 
 **Views.** `PlayerCamera.head` is where his eyes are; `camera` is there too, or behind him on a boom that a swept ball keeps out of walls. Seats set `view.seat`; the physics body stays where he stood.
 

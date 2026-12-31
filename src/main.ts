@@ -2,6 +2,8 @@ import RAPIER from '@dimforge/rapier3d-compat';
 import './ui/style.css';
 import { Game } from './core/Game';
 import type { GameState } from './core/GameState';
+import { Settings } from './core/Settings';
+import { setLanguage } from './data/language';
 import { T } from './data/text';
 import { el } from './ui/UI';
 import { loadAssets } from './world/Assets';
@@ -15,6 +17,7 @@ interface Hot {
 const hot = (window as { claude?: { hot?: Hot } }).claude?.hot;
 
 async function boot(data: unknown): Promise<void> {
+  setLanguage(new Settings().data.language);
   const root = document.querySelector<HTMLElement>('#ui')!;
   const bar = el('p', 'loading', T.loading(0, 1));
   // index.html already shows the title, so there is something to see while the game itself downloads.

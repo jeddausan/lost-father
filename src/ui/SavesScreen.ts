@@ -10,7 +10,7 @@ function describe(info: SlotInfo): string {
   if (info.status === 'corrupt') return T.saves.corrupt;
   const s = info.state!;
   const minutes = Math.floor(s.playSeconds / 60);
-  const when = new Date(s.savedAt).toLocaleString('fil-PH', { dateStyle: 'medium', timeStyle: 'short' });
+  const when = new Date(s.savedAt).toLocaleString(T.locale, { dateStyle: 'medium', timeStyle: 'short' });
   const note = info.status === 'recovered' ? T.saves.recovered : '';
   return T.saves.summary(s.chapter, minutes, when) + note;
 }

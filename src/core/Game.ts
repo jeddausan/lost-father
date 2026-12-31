@@ -1,23 +1,25 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
 import { CHAPTERS, DOCUMENTS, ITEMS, LOGS, OBJECTIVES, THOUGHTS } from '../data/content';
+import { setLanguage, type Language } from '../data/language';
 import { T } from '../data/text';
 import type { SeatPlace, World } from '../interaction/Interactable';
 import { InteractionSystem } from '../interaction/InteractionSystem';
 import type { Npc } from '../npc/Npc';
 import { Person } from '../npc/Person';
 import { Torch } from '../npc/Tool';
-import { currentStep } from '../story/steps';
+import { chapterProgress, currentStep } from '../story/steps';
 import { DialogueScreen } from '../ui/DialogueScreen';
 import { Flashlight } from '../player/Flashlight';
 import { PlayerCamera } from '../player/PlayerCamera';
 import { PlayerController } from '../player/PlayerController';
 import { Hud } from '../ui/Hud';
+import type { StatsView } from '../ui/Stats';
 import { keyName } from '../ui/keys';
 import { savesScreen } from '../ui/SavesScreen';
 import { cardScreen, creditsScreen, documentScreen, endingScreen, inventoryScreen, journalScreen, pauseScreen, titleScreen } from '../ui/Screens';
 import { settingsScreen } from '../ui/SettingsScreen';
-import { UI } from '../ui/UI';
+import { UI, type Screen } from '../ui/UI';
 import type { Level } from '../world/Level';
 import { createLevel, LEVEL_IDS, type LevelId } from '../world/levels';
 import { AudioManager, type Cue } from './AudioManager';
@@ -52,10 +54,14 @@ export class Game implements World {
   private mirrored = -1;
   private level!: Level;
   private inGame = false;
+  private language: Language;
+  /** The save that Continue opens. */
+  private latest: GameState | null = null;
   private last = 0;
   private time = 0;
   private bank = 0;
   private sinceSave = 0;
+  private sinceStats = 0;
   private crouchOn = false;
   private runOn = false;
   private body!: Person;
@@ -80,6 +86,8 @@ export class Game implements World {
   private crumbs: { x: number; y: number; z: number }[] = [];
 
   constructor(canvas: HTMLCanvasElement, uiRoot: HTMLElement) {
+    this.language = this.settings.data.language;
+    setLanguage(this.language);
     this.input = new InputManager(canvas);
     this.ui = new UI(uiRoot);
     this.hud = new Hud(this.ui.hud);
@@ -254,6 +262,11 @@ export class Game implements World {
     return this.inGame && !this.ui.open;
   }
 
+  /** The settings are open over the game, which shows what they do. */
+  private get previewing(): boolean {
+    return this.inGame && this.ui.top?.name === 'settings';
+  }
+
   private async showTitle(): Promise<void> {
     this.inGame = false;
     this.hud.clear();
@@ -262,14 +275,34 @@ export class Game implements World {
       return null;
     });
     if (this.inGame) return;
+    this.latest = latest?.state ?? null;
     this.ui.clear();
-    this.ui.push(titleScreen([
-      { label: T.title.continue, disabled: !latest, run: () => this.begin(latest!.state!) },
+    this.ui.push(this.titleMenu());
+  }
+  private titleMenu(): Screen {
+    const { latest } = this;
+    return titleScreen([
+      { label: T.title.continue, disabled: !latest, run: () => this.begin(latest!) },
       { label: T.title.newGame, run: () => void this.askNewGame() },
       { label: T.title.load, disabled: !latest, run: () => this.openLoad() },
       { label: T.title.settings, run: () => this.openSettings() },
       { label: T.title.credits, run: () => this.ui.push(creditsScreen(this.ui)) },
-    ]));
+    ], this.language, (language) => this.settings.update({ language }));
+  }
+
+  /** Everything on screen, and every prompt in this place, said again in the chosen language. */
+  private translate(language: Language): void {
+    this.language = language;
+    setLanguage(language);
+    this.ui.hud.replaceChildren();
+    this.hud = new Hud(this.ui.hud);
+    if (this.inGame) {
+      this.note();
+      this.enter();
+    }
+    if (!this.ui.open) return;
+    const settings = this.ui.top!.name === 'settings';
+    this.ui.replace([this.inGame ? this.pauseMenu() : this.titleMenu(), ...(settings ? [settingsScreen(this.ui, this.settings, this.input)] : [])]);
   }
 
   private async askNewGame(): Promise<void> {
@@ -321,7 +354,10 @@ export class Game implements World {
   }
 
   private pause(): void {
-    this.ui.push(pauseScreen([
+    this.ui.push(this.pauseMenu());
+  }
+  private pauseMenu(): Screen {
+    return pauseScreen([
       { label: T.pause.resume, run: () => this.ui.pop() },
       { label: T.pause.pockets, run: () => this.ui.push(inventoryScreen(this.ui, this.state, (id) => this.useItem(id))) },
       { label: T.pause.journal, run: () => this.ui.push(journalScreen(this.ui, this.state)) },
@@ -338,7 +374,7 @@ export class Game implements World {
           });
         }),
       },
-    ]));
+    ]);
   }
 
   private openSettings(): void {
@@ -407,6 +443,7 @@ export class Game implements World {
       if (!focus.minor) this.body.reach = 1;
       focus.interact(this);
     }
+    else if (a === 'hud') this.settings.update({ hud: !this.settings.data.hud });
     else if (a === 'view') this.settings.update({ thirdPerson: !this.settings.data.thirdPerson });
     else if (a === 'sit') {
       const { focus } = this.interaction;
@@ -430,7 +467,7 @@ export class Game implements World {
 
   private syncMode(): void {
     const playing = this.playing;
-    this.hud.setVisible(playing);
+    this.hud.setVisible(playing, this.previewing);
     // Mouse look is kept through a conversation, and let go only when there is an answer to click.
     const keep = this.ui.top?.name === 'dialogue' && !this.talking?.screen.asking;
     if (this.input.enabled !== playing) {
@@ -443,6 +480,7 @@ export class Game implements World {
   }
 
   private applySettings(s: SettingsData): void {
+    if (s.language !== this.language) this.translate(s.language);
     this.input.bindings = s.bindings;
     if (!s.toggleCrouch) this.crouchOn = false;
     if (!s.toggleRun) this.runOn = false;
@@ -452,6 +490,8 @@ export class Game implements World {
     this.level.setQuality(s.quality);
     this.torch.light.castShadow = QUALITY[s.quality].torchShadow;
     this.hud.setCrosshair(s.crosshair);
+    this.hud.stats.apply(s);
+    this.sinceStats = 1; // so renamed keys show at once
     document.documentElement.style.setProperty('--text', String(s.textScale));
   }
 
@@ -494,6 +534,11 @@ export class Game implements World {
     this.time += dt;
     if (this.playing) this.play(dt);
     else if (this.talking) this.listen(dt);
+    else if (this.previewing) {
+      this.view.update(this.player, 1, dt, true);
+      this.pose(dt, 0);
+      this.showStats(dt);
+    }
     else if (!this.inGame) {
       this.level.titleView(this.time, this.view.camera);
       this.view.turn.set(0, 0);
@@ -566,6 +611,41 @@ export class Game implements World {
     this.torch.update(view.camera, dt, lens, hit?.timeOfImpact ?? 4);
   }
 
+  private showStats(dt: number): void {
+    const { stats } = this.hud;
+    stats.turn(this.view.yaw, dt);
+    this.sinceStats += dt;
+    if (this.sinceStats < 0.2) return;
+    this.sinceStats = 0;
+    stats.show(this.statsView());
+  }
+  private statsView(): StatsView {
+    const { state, player } = this;
+    const { chapter, title } = CHAPTERS[this.level.id];
+    const { at, of } = chapterProgress(state, this.level.id);
+    const seconds = Math.floor(state.playSeconds);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const clock = `${Math.floor(seconds / 3600)}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+    const rows: StatsView['rows'] = [
+      [`${T.hud.chapter} ${chapter}`, title],
+      [T.hud.goals, `${at} / ${of}`],
+      [T.hud.notes, String(state.journal.length)],
+      [T.hud.items, String(state.inventory.length)],
+    ];
+    // Kept quiet until he has found one, so the panel gives nothing away.
+    const tapes = Object.keys(ITEMS).filter((id) => id.startsWith('tape-'));
+    const found = tapes.filter((id) => this.has(id)).length;
+    if (found) rows.push([T.hud.tapes, `${found} / ${tapes.length}`]);
+    rows.push([T.hud.time, clock]);
+    const { bindings } = this.settings.data;
+    const keys = (['inventory', 'journal', 'flashlight', 'crouch', 'sit', 'view', 'hud'] as const)
+      .filter((a) => a !== 'flashlight' || this.has('flashlight'))
+      .map((a): [string, string] => [keyName(bindings[a][0]), T.hud.keys[a]]);
+    const doing = this.seat ? T.hud.sitting : !player.grounded ? T.hud.falling : player.crouched ? T.hud.crouching
+      : player.speed > 2.6 ? T.hud.running : player.speed > 0.3 ? T.hud.walking : T.hud.standing;
+    return { rows, doing, breath: 1 - this.winded, keys };
+  }
+
   private breathe(dt: number): void {
     this.winded = Math.min(1, Math.max(0, this.winded + (this.player.speed > 2.6 ? dt / 9 : -dt / 7)));
     this.nextBreath -= dt;
@@ -609,6 +689,7 @@ export class Game implements World {
     view.update(this.player, Math.min(1, this.bank / STEP), dt);
     this.pose(dt, this.player.speed);
     this.breathe(dt);
+    this.showStats(dt);
     this.hud.tick(dt);
     view.camera.updateMatrixWorld();
     const label = this.interaction.update(view.camera, view.head, this.level.interactables, this.physics, this.player.collider, this);

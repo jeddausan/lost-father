@@ -5,7 +5,7 @@ import { CHAPTERS, DO, DOCUMENTS, ITEMS, LOGS, NAMES, OBJECTIVES, THOUGHTS } fro
 import { DIALOGUE, SPEAKERS } from '../src/data/dialogue';
 import type { World } from '../src/interaction/Interactable';
 import { DialogueRun } from '../src/story/DialogueRun';
-import { currentStep, ready, STEPS } from '../src/story/steps';
+import { chapterProgress, currentStep, ready, STEPS } from '../src/story/steps';
 
 /** The story half of the game, with no screen. Unknown ids throw, as they do in the game. */
 function fake(state: GameState = newGameState()) {
@@ -173,4 +173,18 @@ describe('the whole story', () => {
   };
   it('can be finished telling the truth', () => play(true, true));
   it('can be finished keeping it to himself', () => play(false, false));
+});
+
+describe('chapterProgress', () => {
+  it('counts from the first goal to the last in every place', () => {
+    const s = newGameState();
+    expect(chapterProgress(s, 'bahay')).toEqual({ at: 1, of: STEPS.bahay.length });
+    s.flags['nakita-plato'] = s.flags['nakita-kama'] = true;
+    expect(chapterProgress(s, 'bahay').at).toBe(2);
+    for (const id of Object.keys(STEPS) as (keyof typeof STEPS)[]) {
+      const { at, of } = chapterProgress(newGameState(), id);
+      expect(at).toBeGreaterThan(0);
+      expect(at).toBeLessThanOrEqual(of);
+    }
+  });
 });

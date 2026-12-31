@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 (2026-12-31)
+- Filipino or English, chosen on the title screen or in Settings, even in the middle of a game. It covers menus, HUD, prompts, goals, thoughts, notes, journal, conversations and endings. Filipino is the default. Names, and signs in the world, stay Filipino.
+
+## 1.2.0 (2026-12-31)
+- HUD: a compass, a stats panel (chapter, goal, journal notes, pockets, tapes once one is found, time played), what Isko is doing and how much breath he has, and reminders of the keys. H hides or shows it all; Settings turns each part on or off and can add an FPS counter.
+- Settings are see-through and sit to one side, and the game behind shows each change at once.
+
 ## 1.1.0 (2026-12-31)
 - Third person: V switches the view, also in Settings. The camera stays out of walls, and moves aside in conversations.
 - Sitting: E on 27 seats, or X to sit on the ground anywhere. Moving, crouching, E or X gets Isko up.

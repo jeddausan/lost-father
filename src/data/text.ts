@@ -1,8 +1,10 @@
 import type { Action } from '../core/Settings';
 import type { SlotId } from '../core/SaveManager';
 
-/** Every interface string, in Filipino. Story text lives in content.ts. */
+/** Every interface string, in Filipino. English is in en/, with the same shape. Story text lives in content.ts. */
 export const T = {
+  /** For dates. */
+  locale: 'fil-PH',
   tagline: 'Gusto lang niyang maiuwi si Tatay.',
   title: { continue: 'Magpatuloy', newGame: 'Bagong laro', load: 'Buksan ang save', settings: 'Settings', credits: 'Mga gumawa' },
   pause: { title: 'Nakahinto', resume: 'Ituloy', pockets: 'Bulsa', journal: 'Talaarawan', save: 'I-save ang laro', stuck: 'Natigil ako', settings: 'Settings', menu: 'Bumalik sa menu' },
@@ -39,8 +41,8 @@ export const T = {
   playTime: (minutes: number) => `Nalaro nang ${minutes} minuto`,
   failed: { title: 'Hindi mabuksan ang laro', body: 'Kailangan nito ng browser na may WebGL 2. Kadalasan, naaayos ito kapag in-update ang browser o binuksan ang hardware acceleration.' },
   settings: {
-    title: 'Settings', defaults: 'Ibalik sa dati',
-    camera: 'Camera', sound: 'Tunog', graphics: 'Graphics', access: 'Accessibility', controls: 'Mga kontrol',
+    title: 'Settings', defaults: 'Ibalik sa dati', language: 'Wika',
+    camera: 'Camera', sound: 'Tunog', graphics: 'Graphics', access: 'Accessibility', screen: 'HUD', hudOn: 'Ipakita ang HUD', stats: 'Mga stats', compass: 'Kompas', keyHints: 'Mga paalala sa key', showFps: 'FPS', controls: 'Mga kontrol',
     sensitivity: 'Bilis ng mouse', invertY: 'Baligtarin ang taas at baba', fov: 'Lawak ng tanaw', thirdPerson: 'Tanaw mula sa likod', shake: 'Galaw ng camera',
     fisheye: 'Kurba ng lente', grain: 'Butil ng pelikula', vignette: 'Dilim sa gilid', blur: 'Motion blur',
     master: 'Kabuuang lakas', music: 'Musika', sfx: 'Mga tunog',
@@ -52,8 +54,15 @@ export const T = {
     ctrlNote: 'Gagana lang ang Ctrl sa pagyuko kapag naka-fullscreen, dahil isinasara ng Ctrl+W ang tab ng browser.',
     actions: {
       forward: 'Pasulong', back: 'Paatras', left: 'Pakaliwa', right: 'Pakanan', run: 'Tumakbo', crouch: 'Yumuko',
-      interact: 'Gamitin', flashlight: 'Flashlight', sit: 'Umupo o tumayo', view: 'Palitan ang tanaw', inventory: 'Bulsa', journal: 'Talaarawan',
+      interact: 'Gamitin', flashlight: 'Flashlight', sit: 'Umupo o tumayo', view: 'Palitan ang tanaw', inventory: 'Bulsa', journal: 'Talaarawan', hud: 'Itago o ipakita ang HUD',
     } as Record<Action, string>,
+  },
+  hud: {
+    points: ['H', 'S', 'T', 'K'], // hilaga, silangan, timog, kanluran
+    chapter: 'Kabanata', time: 'Oras ng laro', goals: 'Layunin', notes: 'Mga tala', items: 'Laman ng bulsa', tapes: 'Mga tape',
+    breath: 'Hininga',
+    standing: 'Nakatayo', walking: 'Naglalakad', running: 'Tumatakbo', crouching: 'Nakayuko', sitting: 'Nakaupo', falling: 'Nasa ere',
+    keys: { inventory: 'Bulsa', journal: 'Talaarawan', flashlight: 'Flashlight', crouch: 'Yumuko', sit: 'Umupo', view: 'Tanaw', hud: 'HUD' },
   },
   /** Shown once, when a new game starts. */
   keyTips: (view: string, sit: string) => `${view}: palitan ang tanaw. ${sit}: umupo`,

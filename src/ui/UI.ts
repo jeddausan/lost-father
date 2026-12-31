@@ -55,6 +55,14 @@ export class UI {
     this.show();
   }
 
+  /** Swap every open screen for these at once, with no moment of play in between. */
+  replace(screens: Screen[]): void {
+    const old = this.stack;
+    this.stack = screens;
+    for (const s of old) s.onClose?.();
+    this.show();
+  }
+
   clear(): void {
     const old = this.stack;
     this.stack = [];

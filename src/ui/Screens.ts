@@ -1,6 +1,7 @@
 import type { GameState } from '../core/GameState';
 import { CHAPTERS, DOCUMENTS, ENDINGS, ITEMS, LOGS, OBJECTIVES } from '../data/content';
 import type { LevelId } from '../world/levels';
+import { LANGUAGE_NAMES, LANGUAGES, type Language } from '../data/language';
 import { T } from '../data/text';
 import { button, el, type Screen, type UI } from './UI';
 
@@ -16,11 +17,24 @@ const menu = (items: MenuItem[]) =>
     return b;
   }));
 
-export function titleScreen(items: MenuItem[]): Screen {
+/** One button per language, each named in its own. */
+function languages(current: Language, pick: (l: Language) => void): HTMLElement {
+  const row = el('div', 'languages', ...LANGUAGES.map((l) => {
+    const b = button(LANGUAGE_NAMES[l], () => l !== current && pick(l));
+    b.lang = l;
+    b.setAttribute('aria-pressed', String(l === current));
+    return b;
+  }));
+  row.setAttribute('role', 'group');
+  row.setAttribute('aria-label', T.settings.language);
+  return row;
+}
+
+export function titleScreen(items: MenuItem[], language: Language, pick: (l: Language) => void): Screen {
   return {
     name: 'title',
     dismissable: false,
-    node: el('div', 'title-card', el('h1', '', 'Lost Father'), el('p', 'tagline', T.tagline), menu(items)),
+    node: el('div', 'title-card', el('h1', '', 'Lost Father'), el('p', 'tagline', T.tagline), menu(items), languages(language, pick)),
   };
 }
 

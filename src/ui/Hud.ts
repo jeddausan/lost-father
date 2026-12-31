@@ -1,7 +1,9 @@
 import { T } from '../data/text';
+import { Stats } from './Stats';
 import { el } from './UI';
 
 export class Hud {
+  readonly stats: Stats;
   private dot = el('div', 'dot');
   private key = el('kbd');
   private label = el('span');
@@ -18,10 +20,13 @@ export class Hud {
     this.notices.setAttribute('role', 'status');
     root.append(this.dot, this.prompt, this.objective, this.notices, this.thought, this.hint);
     this.thought.setAttribute('role', 'status');
+    this.stats = new Stats(root);
   }
 
-  setVisible(on: boolean): void {
-    this.root.classList.toggle('on', on);
+  /** previewing: behind the settings, only what they change stays up. */
+  setVisible(on: boolean, previewing = false): void {
+    this.root.classList.toggle('on', on || previewing);
+    this.root.classList.toggle('preview', previewing);
   }
   setCrosshair(on: boolean): void {
     this.dot.hidden = !on;

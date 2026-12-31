@@ -1,12 +1,15 @@
+import { LANGUAGES, type Language } from '../data/language';
+
 export const ACTIONS = [
   'forward', 'back', 'left', 'right', 'run', 'crouch',
-  'interact', 'flashlight', 'sit', 'view', 'inventory', 'journal',
+  'interact', 'flashlight', 'sit', 'view', 'inventory', 'journal', 'hud',
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 export type Bindings = Record<Action, string[]>;
 export type Quality = 'low' | 'medium' | 'high';
 
 export interface SettingsData {
+  language: Language;
   mouseSensitivity: number;
   invertY: boolean;
   fov: number;
@@ -27,6 +30,12 @@ export interface SettingsData {
   crosshair: boolean;
   /** Seen from behind instead of through his eyes. */
   thirdPerson: boolean;
+  /** The extra corners of the screen as a whole, then each of them. */
+  hud: boolean;
+  stats: boolean;
+  compass: boolean;
+  keyHints: boolean;
+  showFps: boolean;
   bindings: Bindings;
 }
 
@@ -43,9 +52,11 @@ export const DEFAULT_BINDINGS: Bindings = {
   view: ['KeyV'],
   inventory: ['Tab', 'KeyI'],
   journal: ['KeyJ'],
+  hud: ['KeyH'],
 };
 
 export const DEFAULT_SETTINGS: SettingsData = {
+  language: 'fil',
   mouseSensitivity: 1,
   invertY: false,
   fov: 72,
@@ -65,6 +76,11 @@ export const DEFAULT_SETTINGS: SettingsData = {
   textScale: 1,
   crosshair: true,
   thirdPerson: false,
+  hud: true,
+  stats: true,
+  compass: true,
+  keyHints: true,
+  showFps: false,
   bindings: DEFAULT_BINDINGS,
 };
 
@@ -97,9 +113,10 @@ export function sanitizeSettings(raw: unknown): SettingsData {
     const [min, max] = RANGES[key];
     if (typeof v === 'number' && Number.isFinite(v)) out[key] = Math.min(max, Math.max(min, v));
   }
-  for (const key of ['invertY', 'motionBlur', 'toggleCrouch', 'toggleRun', 'crosshair', 'thirdPerson'] as const) {
+  for (const key of ['invertY', 'motionBlur', 'toggleCrouch', 'toggleRun', 'crosshair', 'thirdPerson', 'hud', 'stats', 'compass', 'keyHints', 'showFps'] as const) {
     if (typeof src[key] === 'boolean') out[key] = src[key] as boolean;
   }
+  if (LANGUAGES.includes(src.language as Language)) out.language = src.language as Language;
   if (src.quality === 'low' || src.quality === 'medium' || src.quality === 'high') out.quality = src.quality;
   if (src.bindings && typeof src.bindings === 'object') {
     const b = src.bindings as Record<string, unknown>;
@@ -151,8 +168,9 @@ export class Settings {
     for (const l of this.listeners) l(this.data);
   }
 
+  /** Everything but the language, which is not something to be put right. */
   reset(): void {
-    this.update(structuredClone(DEFAULT_SETTINGS));
+    this.update({ ...structuredClone(DEFAULT_SETTINGS), language: this.data.language });
   }
 
   subscribe(fn: (s: SettingsData) => void): void {

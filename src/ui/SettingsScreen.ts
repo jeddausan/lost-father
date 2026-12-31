@@ -1,5 +1,6 @@
 import { toggleFullscreen, type InputManager } from '../core/InputManager';
 import { ACTIONS, RANGES, rebind, type Quality, type RangeKey, type Settings, type SettingsData } from '../core/Settings';
+import { LANGUAGE_NAMES, LANGUAGES, type Language } from '../data/language';
 import { T } from '../data/text';
 import { keyName } from './keys';
 import { button, el, type Screen, type UI } from './UI';
@@ -50,6 +51,15 @@ export function settingsScreen(ui: UI, settings: Settings, input: InputManager):
     quality.value = settings.data.quality;
     quality.addEventListener('change', () => settings.update({ quality: quality.value as Quality }));
 
+    const language = el('select');
+    for (const l of LANGUAGES) {
+      const o = el('option', '', LANGUAGE_NAMES[l]);
+      o.value = l;
+      language.append(o);
+    }
+    language.value = settings.data.language;
+    language.addEventListener('change', () => settings.update({ language: language.value as Language }));
+
     const keys = ACTIONS.map((a) => {
       const b = button(settings.data.bindings[a].map(keyName).join(S.or), () => {
         b.textContent = S.pressKey;
@@ -66,6 +76,7 @@ export function settingsScreen(ui: UI, settings: Settings, input: InputManager):
     });
 
     body.replaceChildren(
+      el('label', 'setting', el('span', '', S.language), language),
       group(S.camera,
         toggle(S.thirdPerson, 'thirdPerson'),
         slider(S.sensitivity, 'mouseSensitivity'),
@@ -77,6 +88,7 @@ export function settingsScreen(ui: UI, settings: Settings, input: InputManager):
         slider(S.vignette, 'vignette'),
         toggle(S.blur, 'motionBlur'),
       ),
+      group(S.screen, toggle(S.hudOn, 'hud'), toggle(S.stats, 'stats'), toggle(S.compass, 'compass'), toggle(S.keyHints, 'keyHints'), toggle(S.showFps, 'showFps')),
       group(S.sound, slider(S.master, 'masterVolume'), slider(S.music, 'musicVolume'), slider(S.sfx, 'sfxVolume')),
       group(S.graphics,
         el('label', 'setting', el('span', '', S.quality), quality),

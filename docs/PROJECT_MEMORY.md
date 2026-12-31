@@ -3,14 +3,14 @@
 Last updated: 2026-12-31
 
 ## Status
-**Version 1.1: all milestones built, playable from title to both endings.** What still needs a person to check is in KNOWN_ISSUES.
+**Version 1.3: all milestones built, playable from title to both endings.** What still needs a person to check is in KNOWN_ISSUES.
 Private artifact: https://claude.ai/artifact/XgK5nbwtswemURBrjmnVij. To update it, run `npm run build` and replace its files with `dist/`.
 
 ## Decisions
 | Decision | Reason |
 |---|---|
 | Filipino setting, people, buildings and language | The project owner asked for it |
-| Text is Filipino only, kept in two files | A second language can be added later without touching game code |
+| Filipino by default, English by choice | The owner asked for it. `src/data/language.ts` overwrites the Filipino tables in place with the words from `src/data/en/`; ids, conditions and speakers exist once, in the Filipino files |
 | Boy is Isko, father is Tatay (Ramon) | See STORY_BIBLE |
 | Own step-climbing instead of Rapier's autostep | Rapier's crept up risers at a crawl; ours holds full speed. Tests cover it |
 | Light downward push when grounded, plus snap | A stronger push dragged the player down slopes |
@@ -24,6 +24,7 @@ Private artifact: https://claude.ai/artifact/XgK5nbwtswemURBrjmnVij. To update i
 | Tools lead, hands follow | A `Tool` decides where it is; `bendArm` puts the hands on it. Hanging things off an arm bone made the broom cross Ate Baby's face |
 | Seats give way to anything else under the crosshair | Benches must never block a story object lying on them |
 | Sitting leaves the player's body where he stood | Saves and getting up can never put him inside furniture |
+| Stats are about the search, not health or points | The owner asked for on-screen stats; there is no combat to count. Tapes stay off the panel until one is found, so it spoils nothing |
 | First person is the default | The worn-camera view is the original brief; V changes it |
 | No flashlight battery | It would add nuisance, not story |
 
@@ -51,5 +52,5 @@ Private artifact: https://claude.ai/artifact/XgK5nbwtswemURBrjmnVij. To update i
 
 ## Next tasks
 1. Play it through by hand and note where the hints fail.
-2. Native-speaker pass over `src/data/`.
+2. Native-speaker pass over `src/data/`, and a read of the English in `src/data/en/`.
 3. Anything else from KNOWN_ISSUES.

@@ -5,6 +5,7 @@
 - **Mouse capture.** The test browser refused pointer lock, so only drag-to-look has been exercised.
 - **How it sounds.** Levels were measured (nothing clips, nothing is silent); nobody has listened to the effects or the music.
 - **The Filipino text** needs a native speaker's read-through.
+- **The English text** has been checked for completeness by tests and sampled on screen, not read through in play. The scripted playthrough runs in Filipino.
 - **In the claude.ai artifact:** saving, sound and mouse look have not been tried there.
 - **Smoothness.** A frame took 1.1 to 1.5 ms (Medium, 1024x768, version 1.1) on an RTX 4060 laptop. No weaker machine was tried, and the live frame rate was not measured.
 - **Fullscreen**, including Ctrl to crouch, and browsers other than Chromium.

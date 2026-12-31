@@ -61,6 +61,12 @@ export function currentStep(s: GameState, level: LevelId): string {
   return (list.find((step) => !step.done(s)) ?? list[list.length - 1]).id;
 }
 
+/** How far through this place he is. */
+export function chapterProgress(s: GameState, level: LevelId): { at: number; of: number } {
+  const list = STEPS[level];
+  return { at: list.findIndex((step) => step.id === currentStep(s, level)) + 1, of: list.length };
+}
+
 /** Can Isko leave for the next chapter? */
 export const ready = {
   umalis: (s: GameState) => currentStep(s, 'bahay') === 'bahay-alis',

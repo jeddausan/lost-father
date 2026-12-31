@@ -109,3 +109,13 @@ describe('settings', () => {
     expect(b.flashlight).toEqual(['KeyE']);
   });
 });
+
+describe('settings from before the HUD', () => {
+  it('get the HUD switched on, and a key for it', () => {
+    const { hud: _key, ...bindings } = DEFAULT_BINDINGS;
+    const s = sanitizeSettings({ fov: 80, bindings });
+    expect([s.fov, s.hud, s.stats, s.compass, s.keyHints, s.showFps]).toEqual([80, true, true, true, true, false]);
+    expect(s.bindings.hud).toEqual(['KeyH']);
+    expect(sanitizeSettings({ hud: false }).hud).toBe(false);
+  });
+});

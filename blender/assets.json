@@ -1,0 +1,2173 @@
+{
+ "altar": {
+  "category": "props",
+  "size": [
+   0.62,
+   0.24,
+   0.62
+  ],
+  "tris": [
+   150,
+   900
+  ],
+  "base": false,
+  "label": "Altar, may litrato ni Nanay",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "antena": {
+  "category": "station",
+  "size": [
+   1.47,
+   1.29,
+   17.6
+  ],
+  "tris": [
+   300,
+   3000
+  ],
+  "base": false,
+  "label": "Tore ng antena",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "aparador": {
+  "category": "furniture",
+  "size": [
+   1.06,
+   0.56,
+   1.82
+  ],
+  "tris": [
+   200,
+   1000
+  ],
+  "base": true,
+  "label": "Aparador",
+  "parts": [
+   "door_left",
+   "door_right"
+  ],
+  "sockets": [
+   "shelf"
+  ],
+  "colliders": 5
+ },
+ "aso": {
+  "category": "village",
+  "size": [
+   0.19,
+   0.95,
+   0.62
+  ],
+  "tris": [
+   150,
+   900
+  ],
+  "base": false,
+  "label": "Aso (Bantay)",
+  "parts": [
+   "head",
+   "leg_fl",
+   "leg_fr",
+   "leg_bl",
+   "leg_br",
+   "tail"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "baby": {
+  "category": "characters",
+  "size": [
+   0.5148,
+   0.31200000000000006,
+   1.56
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Ate Baby, 34",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bag": {
+  "category": "props",
+  "size": [
+   0.33,
+   0.26,
+   0.42
+  ],
+  "tris": [
+   100,
+   500
+  ],
+  "base": true,
+  "label": "Bag pang-eskuwela",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bahay": {
+  "category": "house",
+  "size": [
+   9,
+   8.7,
+   4.05
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": false,
+  "label": "Bahay nina Isko",
+  "parts": [
+   "door_front",
+   "door_back",
+   "door_isko",
+   "door_tatay"
+  ],
+  "sockets": [
+   "light_sala",
+   "light_kusina",
+   "light_isko",
+   "light_tatay"
+  ],
+  "colliders": 52
+ },
+ "bahay_bato": {
+  "category": "village",
+  "size": [
+   6.2,
+   5.6,
+   4.4
+  ],
+  "tris": [
+   500,
+   3500
+  ],
+  "base": false,
+  "label": "Bahay na bato at yero",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "bahay_kahoy": {
+  "category": "village",
+  "size": [
+   6.3,
+   5.4,
+   6.2
+  ],
+  "tris": [
+   500,
+   3500
+  ],
+  "base": false,
+  "label": "Bahay na may ikalawang palapag",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "bahay_tapos": {
+  "category": "village",
+  "size": [
+   6,
+   4.9,
+   4.5
+  ],
+  "tris": [
+   300,
+   4425
+  ],
+  "base": false,
+  "label": "Bahay na hindi pa tapos",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "bakod": {
+  "category": "village",
+  "size": [
+   2,
+   0.11,
+   1.6
+  ],
+  "tris": [
+   80,
+   700
+  ],
+  "base": false,
+  "label": "Bakod na kawayan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "banga": {
+  "category": "props",
+  "size": [
+   0.58,
+   0.58,
+   0.62
+  ],
+  "tris": [
+   100,
+   400
+  ],
+  "base": true,
+  "label": "Banga",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "barangay_hall": {
+  "category": "village",
+  "size": [
+   7,
+   5.6,
+   4.2
+  ],
+  "tris": [
+   700,
+   3500
+  ],
+  "base": false,
+  "label": "Barangay hall",
+  "parts": [],
+  "sockets": [
+   "mesa",
+   "abiso"
+  ],
+  "colliders": 11
+ },
+ "basahan": {
+  "category": "props",
+  "size": [
+   0.7,
+   0.45,
+   0.012
+  ],
+  "tris": [
+   10,
+   100
+  ],
+  "base": true,
+  "label": "Pamunas ng paa",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bato_a": {
+  "category": "nature",
+  "size": [
+   2.3,
+   1.65,
+   1.55
+  ],
+  "tris": [
+   60,
+   300
+  ],
+  "base": false,
+  "label": "Bato",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bato_b": {
+  "category": "nature",
+  "size": [
+   1.7,
+   1.9,
+   2.09
+  ],
+  "tris": [
+   60,
+   300
+  ],
+  "base": false,
+  "label": "Bato, matangkad",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bentilador": {
+  "category": "props",
+  "size": [
+   0.42,
+   0.34,
+   1.16
+  ],
+  "tris": [
+   200,
+   1000
+  ],
+  "base": true,
+  "label": "Bentilador",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "berto": {
+  "category": "characters",
+  "size": [
+   0.6156,
+   0.3321,
+   1.62
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Mang Berto, 63",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bola": {
+  "category": "village",
+  "size": [
+   0.25,
+   0.25,
+   0.25
+  ],
+  "tris": [
+   60,
+   300
+  ],
+  "base": false,
+  "label": "Bola",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "bumbilya": {
+  "category": "props",
+  "size": [
+   0.3,
+   0.3,
+   0.52
+  ],
+  "tris": [
+   40,
+   300
+  ],
+  "base": false,
+  "label": "Bumbilyang nakasabit",
+  "parts": [],
+  "sockets": [
+   "light"
+  ],
+  "colliders": 0
+ },
+ "damo": {
+  "category": "nature",
+  "size": [
+   0.4,
+   0.4,
+   0.27
+  ],
+  "tris": [
+   5,
+   60
+  ],
+  "base": false,
+  "label": "Damo",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "dyaket": {
+  "category": "props",
+  "size": [
+   0.52,
+   0.17,
+   0.82
+  ],
+  "tris": [
+   80,
+   500
+  ],
+  "base": false,
+  "label": "Dyaket ni Tatay, nakasabit",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "flashlight": {
+  "category": "props",
+  "size": [
+   0.24,
+   0.075,
+   0.075
+  ],
+  "tris": [
+   60,
+   350
+  ],
+  "base": true,
+  "label": "Flashlight ni Tatay",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "galon": {
+  "category": "station",
+  "size": [
+   0.32,
+   0.2,
+   0.42
+  ],
+  "tris": [
+   40,
+   400
+  ],
+  "base": false,
+  "label": "Galon ng gasolina",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "gasera": {
+  "category": "props",
+  "size": [
+   0.105,
+   0.09,
+   0.25
+  ],
+  "tris": [
+   80,
+   400
+  ],
+  "base": true,
+  "label": "Gasera",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "gate": {
+  "category": "village",
+  "size": [
+   1.4,
+   0.12,
+   1.65
+  ],
+  "tris": [
+   60,
+   600
+  ],
+  "base": false,
+  "label": "Tarangkahan",
+  "parts": [
+   "door_gate"
+  ],
+  "sockets": [],
+  "colliders": 2
+ },
+ "generator": {
+  "category": "station",
+  "size": [
+   2.9,
+   2.5,
+   2.8
+  ],
+  "tris": [
+   200,
+   1500
+  ],
+  "base": false,
+  "label": "Kulungan ng generator",
+  "parts": [],
+  "sockets": [
+   "tangke",
+   "piyus"
+  ],
+  "colliders": 7
+ },
+ "guho": {
+  "category": "station",
+  "size": [
+   4.33,
+   3.99,
+   3.3
+  ],
+  "tris": [
+   150,
+   1500
+  ],
+  "base": false,
+  "label": "Guho ng kubo",
+  "parts": [],
+  "sockets": [],
+  "colliders": 7
+ },
+ "halaman": {
+  "category": "nature",
+  "size": [
+   1.5,
+   1.5,
+   0.6
+  ],
+  "tris": [
+   60,
+   400
+  ],
+  "base": false,
+  "label": "Halaman",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "isko": {
+  "category": "characters",
+  "size": [
+   0.40469999999999995,
+   0.2698,
+   1.42
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Isko, 11",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "istante": {
+  "category": "furniture",
+  "size": [
+   0.8,
+   0.3,
+   1.3
+  ],
+  "tris": [
+   200,
+   1200
+  ],
+  "base": true,
+  "label": "Istante ni Isko",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "istasyon": {
+  "category": "station",
+  "size": [
+   6.9,
+   5.8,
+   3.95
+  ],
+  "tris": [
+   900,
+   5000
+  ],
+  "base": false,
+  "label": "Radyo Hiraya, istasyon",
+  "parts": [
+   "door_front"
+  ],
+  "sockets": [
+   "deck",
+   "transmitter",
+   "panel",
+   "mic",
+   "istante",
+   "logbook",
+   "ilaw",
+   "ilaw_booth"
+  ],
+  "colliders": 21
+ },
+ "junjun": {
+  "category": "characters",
+  "size": [
+   0.43520000000000003,
+   0.2584,
+   1.36
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Junjun, 10",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kalabaw": {
+  "category": "village",
+  "size": [
+   1.3,
+   2.46,
+   1.75
+  ],
+  "tris": [
+   200,
+   1300
+  ],
+  "base": false,
+  "label": "Kalabaw",
+  "parts": [
+   "head"
+  ],
+  "sockets": [],
+  "colliders": 1
+ },
+ "kalan": {
+  "category": "props",
+  "size": [
+   0.66,
+   0.38,
+   0.135
+  ],
+  "tris": [
+   120,
+   700
+  ],
+  "base": true,
+  "label": "Kalan na de-gas, dalawang apoy",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kaldero": {
+  "category": "props",
+  "size": [
+   0.35,
+   0.26,
+   0.22
+  ],
+  "tris": [
+   120,
+   400
+  ],
+  "base": true,
+  "label": "Kaldero",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kalendaryo": {
+  "category": "props",
+  "size": [
+   0.38,
+   0.03,
+   0.56
+  ],
+  "tris": [
+   40,
+   600
+  ],
+  "base": false,
+  "label": "Kalendaryo",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kama": {
+  "category": "furniture",
+  "size": [
+   1.4,
+   2,
+   0.95
+  ],
+  "tris": [
+   200,
+   1000
+  ],
+  "base": true,
+  "label": "Kama ni Tatay",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "kanor": {
+  "category": "characters",
+  "size": [
+   0.5821999999999999,
+   0.5821999999999999,
+   1.64
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Mang Kanor, 60",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kapilya": {
+  "category": "village",
+  "size": [
+   5.9,
+   9.2,
+   7.3
+  ],
+  "tris": [
+   600,
+   3500
+  ],
+  "base": false,
+  "label": "Kapilya ng San Roque",
+  "parts": [],
+  "sockets": [
+   "bangko",
+   "altar"
+  ],
+  "colliders": 15
+ },
+ "kapilya_hiraya": {
+  "category": "village",
+  "size": [
+   5.9,
+   9.2,
+   7.3
+  ],
+  "tris": [
+   600,
+   3500
+  ],
+  "base": false,
+  "label": "Kapilya ng Hiraya",
+  "parts": [],
+  "sockets": [
+   "bangko",
+   "altar"
+  ],
+  "colliders": 15
+ },
+ "kapitan": {
+  "category": "characters",
+  "size": [
+   0.6308,
+   0.3154,
+   1.66
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Kapitan Dolor, 50",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "karatula": {
+  "category": "village",
+  "size": [
+   1,
+   0.12,
+   2.1
+  ],
+  "tris": [
+   60,
+   1500
+  ],
+  "base": false,
+  "label": "Karatula ng daan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "karit": {
+  "category": "props",
+  "size": [
+   0.1,
+   0.03,
+   0.33
+  ],
+  "tris": [
+   60,
+   500
+  ],
+  "base": true,
+  "label": "Karit",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kawali": {
+  "category": "props",
+  "size": [
+   0.55,
+   0.38,
+   0.12
+  ],
+  "tris": [
+   100,
+   500
+  ],
+  "base": true,
+  "label": "Kawali",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kawayan": {
+  "category": "nature",
+  "size": [
+   4,
+   4,
+   6.6
+  ],
+  "tris": [
+   500,
+   1900
+  ],
+  "base": false,
+  "label": "Kawayan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kawayan_putol": {
+  "category": "station",
+  "size": [
+   0.9,
+   0.4,
+   0.8
+  ],
+  "tris": [
+   30,
+   500
+  ],
+  "base": false,
+  "label": "Mga kawayang nakasalansan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "kubo": {
+  "category": "village",
+  "size": [
+   6.6,
+   5.6,
+   4.7
+  ],
+  "tris": [
+   500,
+   3000
+  ],
+  "base": false,
+  "label": "Bahay kubo",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "kubo_katiwala": {
+  "category": "station",
+  "size": [
+   6.2,
+   5.6,
+   5.24
+  ],
+  "tris": [
+   500,
+   3500
+  ],
+  "base": false,
+  "label": "Kubo ng katiwala",
+  "parts": [],
+  "sockets": [
+   "tatay",
+   "ilaw",
+   "radyo"
+  ],
+  "colliders": 9
+ },
+ "kubol": {
+  "category": "station",
+  "size": [
+   3.9,
+   3.3,
+   3.79
+  ],
+  "tris": [
+   200,
+   1500
+  ],
+  "base": false,
+  "label": "Kubol sa bukid",
+  "parts": [],
+  "sockets": [
+   "papag"
+  ],
+  "colliders": 5
+ },
+ "kutsara_tinidor": {
+  "category": "props",
+  "size": [
+   0.42,
+   0.035,
+   0.8
+  ],
+  "tris": [
+   120,
+   700
+  ],
+  "base": false,
+  "label": "Malaking kutsara at tinidor",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "lababo": {
+  "category": "furniture",
+  "size": [
+   1.9,
+   0.62,
+   1
+  ],
+  "tris": [
+   250,
+   1300
+  ],
+  "base": true,
+  "label": "Lababo at lutuan, semento at tisa",
+  "parts": [],
+  "sockets": [
+   "stove",
+   "sink"
+  ],
+  "colliders": 1
+ },
+ "litrato": {
+  "category": "props",
+  "size": [
+   0.32,
+   0.024,
+   0.25
+  ],
+  "tris": [
+   80,
+   450
+  ],
+  "base": false,
+  "label": "Litrato nina Tatay at Isko",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "mangga": {
+  "category": "nature",
+  "size": [
+   5.4,
+   5.2,
+   5.4
+  ],
+  "tris": [
+   300,
+   1200
+  ],
+  "base": false,
+  "label": "Mangga",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "manok": {
+  "category": "village",
+  "size": [
+   0.2,
+   0.5,
+   0.5
+  ],
+  "tris": [
+   80,
+   500
+  ],
+  "base": false,
+  "label": "Manok",
+  "parts": [
+   "head"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "mesa": {
+  "category": "furniture",
+  "size": [
+   1.3,
+   0.8,
+   0.74
+  ],
+  "tris": [
+   150,
+   800
+  ],
+  "base": true,
+  "label": "Mesang kainan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "mesa_aral": {
+  "category": "furniture",
+  "size": [
+   1,
+   0.52,
+   0.86
+  ],
+  "tris": [
+   100,
+   700
+  ],
+  "base": true,
+  "label": "Mesang pang-aral ni Isko",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "mesita": {
+  "category": "furniture",
+  "size": [
+   0.9,
+   0.5,
+   0.4
+  ],
+  "tris": [
+   100,
+   700
+  ],
+  "base": true,
+  "label": "Mababang mesa sa sala",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "muhon": {
+  "category": "station",
+  "size": [
+   1.4,
+   0.45,
+   1.87
+  ],
+  "tris": [
+   60,
+   1800
+  ],
+  "base": false,
+  "label": "Muhon ng Sitio Hiraya",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "nena": {
+  "category": "characters",
+  "size": [
+   0.6080000000000001,
+   0.3876,
+   1.52
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Aling Nena, 58",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "niyog_a": {
+  "category": "nature",
+  "size": [
+   4.83,
+   5,
+   8.2
+  ],
+  "tris": [
+   250,
+   900
+  ],
+  "base": false,
+  "label": "Niyog",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "niyog_b": {
+  "category": "nature",
+  "size": [
+   4.77,
+   5,
+   9.8
+  ],
+  "tris": [
+   250,
+   900
+  ],
+  "base": false,
+  "label": "Niyog, mataas",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "orasan": {
+  "category": "props",
+  "size": [
+   0.28,
+   0.045,
+   0.28
+  ],
+  "tris": [
+   60,
+   400
+  ],
+  "base": false,
+  "label": "Orasan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "paaralan": {
+  "category": "station",
+  "size": [
+   6.9,
+   6,
+   4.3
+  ],
+  "tris": [
+   400,
+   3000
+  ],
+  "base": false,
+  "label": "Lumang paaralan ng Hiraya",
+  "parts": [],
+  "sockets": [
+   "mesa",
+   "sulok",
+   "pisara"
+  ],
+  "colliders": 12
+ },
+ "pako": {
+  "category": "nature",
+  "size": [
+   2.87,
+   2.87,
+   3.7
+  ],
+  "tris": [
+   200,
+   900
+  ],
+  "base": false,
+  "label": "Pakong puno",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "palay": {
+  "category": "nature",
+  "size": [
+   0.55,
+   0.55,
+   0.62
+  ],
+  "tris": [
+   10,
+   80
+  ],
+  "base": false,
+  "label": "Palay",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "paminggalan": {
+  "category": "furniture",
+  "size": [
+   0.9,
+   0.46,
+   1.62
+  ],
+  "tris": [
+   250,
+   1400
+  ],
+  "base": true,
+  "label": "Paminggalan (lagayan ng pinggan)",
+  "parts": [
+   "door_left",
+   "door_right"
+  ],
+  "sockets": [
+   "inside"
+  ],
+  "colliders": 5
+ },
+ "pamunas": {
+  "category": "props",
+  "size": [
+   0.2,
+   0.17,
+   0.035
+  ],
+  "tris": [
+   40,
+   400
+  ],
+  "base": true,
+  "label": "Pamunas ng mesa",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "papag": {
+  "category": "furniture",
+  "size": [
+   1,
+   1.9,
+   0.62
+  ],
+  "tris": [
+   250,
+   1100
+  ],
+  "base": true,
+  "label": "Papag ni Isko, may banig, unan at kumot",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "papel": {
+  "category": "props",
+  "size": [
+   0.16,
+   0.12,
+   0.03
+  ],
+  "tris": [
+   10,
+   200
+  ],
+  "base": true,
+  "label": "Nakatuping papel",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "parol": {
+  "category": "station",
+  "size": [
+   0.24,
+   0.24,
+   0.42
+  ],
+  "tris": [
+   60,
+   500
+  ],
+  "base": false,
+  "label": "Parol na gas",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "piyus": {
+  "category": "station",
+  "size": [
+   0.09,
+   0.035,
+   0.035
+  ],
+  "tris": [
+   20,
+   200
+  ],
+  "base": false,
+  "label": "Piyus",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "plato": {
+  "category": "props",
+  "size": [
+   0.24,
+   0.24,
+   0.028
+  ],
+  "tris": [
+   40,
+   200
+  ],
+  "base": true,
+  "label": "Plato",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "poso": {
+  "category": "village",
+  "size": [
+   0.7,
+   1.35,
+   1.44
+  ],
+  "tris": [
+   100,
+   700
+  ],
+  "base": false,
+  "label": "Poso",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "poste": {
+  "category": "village",
+  "size": [
+   2,
+   0.4,
+   7.4
+  ],
+  "tris": [
+   80,
+   700
+  ],
+  "base": false,
+  "label": "Poste ng kuryente",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "puno": {
+  "category": "nature",
+  "size": [
+   5.97,
+   5.88,
+   13.5
+  ],
+  "tris": [
+   300,
+   1500
+  ],
+  "base": false,
+  "label": "Malaking puno ng gubat",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "radyo": {
+  "category": "props",
+  "size": [
+   0.36,
+   0.13,
+   0.55
+  ],
+  "tris": [
+   120,
+   600
+  ],
+  "base": true,
+  "label": "Radyo ni Tatay, bukas ang likod",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "ring": {
+  "category": "village",
+  "size": [
+   1.9,
+   1.19,
+   3.9
+  ],
+  "tris": [
+   80,
+   800
+  ],
+  "base": false,
+  "label": "Basketball ring",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "saging": {
+  "category": "nature",
+  "size": [
+   3.26,
+   3.25,
+   2.77
+  ],
+  "tris": [
+   150,
+   900
+  ],
+  "base": false,
+  "label": "Saging",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "sala_bench": {
+  "category": "furniture",
+  "size": [
+   1.5,
+   0.7,
+   0.86
+  ],
+  "tris": [
+   200,
+   900
+  ],
+  "base": true,
+  "label": "Sala set na may solihiya",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "salamin": {
+  "category": "station",
+  "size": [
+   0.15,
+   0.07,
+   0.05
+  ],
+  "tris": [
+   20,
+   300
+  ],
+  "base": false,
+  "label": "Salamin ni Lola Sela",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "sampayan": {
+  "category": "village",
+  "size": [
+   3.4,
+   0.17,
+   1.9
+  ],
+  "tris": [
+   80,
+   700
+  ],
+  "base": false,
+  "label": "Sampayan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "sela": {
+  "category": "characters",
+  "size": [
+   0.4672,
+   0.2774,
+   1.46
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Lola Sela, 79",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "sela_salamin": {
+  "category": "characters",
+  "size": [
+   0.4672,
+   0.2774,
+   1.46
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Lola Sela na may salamin",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "siga": {
+  "category": "station",
+  "size": [
+   1.05,
+   1,
+   0.25
+  ],
+  "tris": [
+   60,
+   602
+  ],
+  "base": false,
+  "label": "Pinagsigaan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "silya": {
+  "category": "furniture",
+  "size": [
+   0.42,
+   0.47,
+   0.88
+  ],
+  "tris": [
+   150,
+   800
+  ],
+  "base": true,
+  "label": "Silyang kahoy",
+  "parts": [],
+  "sockets": [],
+  "colliders": 2
+ },
+ "sulat": {
+  "category": "props",
+  "size": [
+   0.16,
+   0.22,
+   0.012
+  ],
+  "tris": [
+   30,
+   250
+  ],
+  "base": true,
+  "label": "Sulat ni Tatay",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "susi": {
+  "category": "props",
+  "size": [
+   0.075,
+   0.032,
+   0.008
+  ],
+  "tris": [
+   30,
+   250
+  ],
+  "base": true,
+  "label": "Maliit na susi",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tabo": {
+  "category": "props",
+  "size": [
+   0.28,
+   0.13,
+   0.11
+  ],
+  "tris": [
+   40,
+   250
+  ],
+  "base": true,
+  "label": "Tabo",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "takip": {
+  "category": "props",
+  "size": [
+   0.42,
+   0.42,
+   0.21
+  ],
+  "tris": [
+   100,
+   700
+  ],
+  "base": true,
+  "label": "Takip ng ulam",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "talahib": {
+  "category": "nature",
+  "size": [
+   1.6,
+   1.6,
+   1.75
+  ],
+  "tris": [
+   60,
+   365
+  ],
+  "base": false,
+  "label": "Talahib",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tanda": {
+  "category": "station",
+  "size": [
+   0.3,
+   0.3,
+   0.45
+  ],
+  "tris": [
+   10,
+   120
+  ],
+  "base": false,
+  "label": "Pirasong tuwalya ni Tatay",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tangke": {
+  "category": "props",
+  "size": [
+   0.31,
+   0.31,
+   0.56
+  ],
+  "tris": [
+   120,
+   500
+  ],
+  "base": true,
+  "label": "Tangke ng gas",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tape": {
+  "category": "station",
+  "size": [
+   0.11,
+   0.07,
+   0.022
+  ],
+  "tris": [
+   20,
+   300
+  ],
+  "base": false,
+  "label": "Cassette tape",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tasa": {
+  "category": "props",
+  "size": [
+   0.105,
+   0.08,
+   0.09
+  ],
+  "tris": [
+   40,
+   220
+  ],
+  "base": true,
+  "label": "Tasa",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tatay": {
+  "category": "characters",
+  "size": [
+   0.5376,
+   0.3192,
+   1.68
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Tatay (Ramon), 41",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tatay_pilay": {
+  "category": "characters",
+  "size": [
+   0.5376,
+   0.3192,
+   1.68
+  ],
+  "tris": [
+   3000,
+   9000
+  ],
+  "base": true,
+  "label": "Tatay na may balian ang binti",
+  "parts": [
+   "head",
+   "arm_r",
+   "fore_r",
+   "hand_r",
+   "fingers_r",
+   "tips_r",
+   "thumb_r",
+   "leg_r",
+   "shin_r",
+   "arm_l",
+   "fore_l",
+   "hand_l",
+   "fingers_l",
+   "tips_l",
+   "thumb_l",
+   "leg_l",
+   "shin_l"
+  ],
+  "sockets": [],
+  "colliders": 0
+ },
+ "termos": {
+  "category": "props",
+  "size": [
+   0.13,
+   0.13,
+   0.34
+  ],
+  "tris": [
+   100,
+   400
+  ],
+  "base": true,
+  "label": "Termos",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "timba": {
+  "category": "props",
+  "size": [
+   0.31,
+   0.31,
+   0.45
+  ],
+  "tris": [
+   80,
+   400
+  ],
+  "base": true,
+  "label": "Timba",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tindahan": {
+  "category": "village",
+  "size": [
+   4.5,
+   4.3,
+   3.3
+  ],
+  "tris": [
+   700,
+   3000
+  ],
+  "base": false,
+  "label": "Sari-sari store ni Aling Nena",
+  "parts": [],
+  "sockets": [
+   "tindera"
+  ],
+  "colliders": 8
+ },
+ "tokador": {
+  "category": "furniture",
+  "size": [
+   0.86,
+   0.44,
+   1.42
+  ],
+  "tris": [
+   200,
+   1100
+  ],
+  "base": true,
+  "label": "Tokador ni Nanay",
+  "parts": [
+   "drawer_1",
+   "drawer_2",
+   "drawer_3"
+  ],
+  "sockets": [
+   "top"
+  ],
+  "colliders": 2
+ },
+ "trak": {
+  "category": "props",
+  "size": [
+   0.27,
+   0.13,
+   0.15
+  ],
+  "tris": [
+   120,
+   700
+  ],
+  "base": true,
+  "label": "Trak na gawa sa lata",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tricycle": {
+  "category": "village",
+  "size": [
+   2.29,
+   1.65,
+   1.75
+  ],
+  "tris": [
+   500,
+   3500
+  ],
+  "base": false,
+  "label": "Tricycle ni Mang Berto",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "troso": {
+  "category": "station",
+  "size": [
+   4.4,
+   0.6,
+   0.75
+  ],
+  "tris": [
+   40,
+   400
+  ],
+  "base": false,
+  "label": "Natumbang puno",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "tsinelas": {
+  "category": "props",
+  "size": [
+   0.25,
+   0.27,
+   0.06
+  ],
+  "tris": [
+   40,
+   300
+  ],
+  "base": true,
+  "label": "Tsinelas ni Isko",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "tulay_kawayan": {
+  "category": "station",
+  "size": [
+   0.75,
+   4.2,
+   0.2
+  ],
+  "tris": [
+   60,
+   500
+  ],
+  "base": false,
+  "label": "Tulay na kawayan",
+  "parts": [],
+  "sockets": [],
+  "colliders": 1
+ },
+ "tulay_sira": {
+  "category": "station",
+  "size": [
+   1.9,
+   11.8,
+   3.51
+  ],
+  "tris": [
+   300,
+   2500
+  ],
+  "base": false,
+  "label": "Sirang hanging bridge",
+  "parts": [],
+  "sockets": [],
+  "colliders": 7
+ },
+ "waiting_shed": {
+  "category": "village",
+  "size": [
+   4.4,
+   2.6,
+   2.9
+  ],
+  "tris": [
+   150,
+   900
+  ],
+  "base": false,
+  "label": "Waiting shed",
+  "parts": [],
+  "sockets": [
+   "upuan"
+  ],
+  "colliders": 7
+ },
+ "walis_tambo": {
+  "category": "props",
+  "size": [
+   0.42,
+   0.07,
+   1.2
+  ],
+  "tris": [
+   400,
+   2200
+  ],
+  "base": true,
+  "label": "Walis tambo",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "walis_tingting": {
+  "category": "props",
+  "size": [
+   0.27,
+   0.27,
+   1.3
+  ],
+  "tris": [
+   300,
+   2400
+  ],
+  "base": true,
+  "label": "Walis tingting",
+  "parts": [],
+  "sockets": [],
+  "colliders": 0
+ },
+ "workbench": {
+  "category": "furniture",
+  "size": [
+   1.2,
+   0.6,
+   0.78
+  ],
+  "tris": [
+   200,
+   1000
+  ],
+  "base": true,
+  "label": "Mesang-gawaan ni Tatay, may drawer",
+  "parts": [
+   "drawer"
+  ],
+  "sockets": [
+   "drawer_item",
+   "top"
+  ],
+  "colliders": 2
+ }
+}

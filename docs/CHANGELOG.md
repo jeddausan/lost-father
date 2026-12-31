@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 (2026-12-31)
+- Playable at https://jeddausan.github.io/lost-father/.
+- On phones, tips show near the top and no longer print over Isko's thoughts.
+
 ## 1.4.0 (2026-12-31)
 - Phones and tablets: a joystick under the left thumb (push past the edge to run), dragging on the right to look, and buttons for use, crouch, sit, flashlight, view, pockets, journal and pause. They appear with the first touch and go away with the mouse or keyboard.
 - HUD, menus, notes and conversations fit a phone on its side. Held upright, it asks to be turned, or can be played as it is.

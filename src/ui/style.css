@@ -184,7 +184,7 @@ button, select, input { touch-action: manipulation; }
 .touching .status .breath { font-size: .8rem; }
 .touching .status b { width: 5rem; }
 .touching .thought { width: min(26rem, 52vw); font-size: 1.15rem; bottom: 9%; }
-.touching .notices { width: min(24rem, 50vw); font-size: 1rem; bottom: 5%; }
+.touching .notices { width: min(24rem, 50vw); font-size: 1rem; bottom: auto; top: calc(var(--t) + 4.2rem); }
 .touching .hud.preview .stats { left: auto; right: var(--r); top: var(--t); }
 .touching .hud.preview .compass { display: none; }
 .touching .layer { padding: var(--t) var(--r) var(--b) var(--l); }
@@ -202,7 +202,8 @@ button, select, input { touch-action: manipulation; }
   .touching .stats { top: calc(var(--t) + 8.2rem); }
   .touching .compass { left: var(--l); margin-left: 0; width: 8rem; }
   .touching .status { left: calc(var(--l) + 4rem); }
-  .touching .thought, .touching .notices { width: 88vw; bottom: 34%; }
+  .touching .thought { width: 88vw; bottom: 34%; }
+  .touching .notices { width: 88vw; top: calc(var(--t) + 16.5rem); }
 }
 /* A phone on its side: little height, plenty of width. */
 @media (max-height: 520px) {

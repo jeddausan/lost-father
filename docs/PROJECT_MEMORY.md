@@ -3,7 +3,8 @@
 Last updated: 2026-12-31
 
 ## Status
-**Version 1.3: all milestones built, playable from title to both endings.** What still needs a person to check is in KNOWN_ISSUES.
+**Version 1.4: all milestones built, playable from title to both endings.** What still needs a person to check is in KNOWN_ISSUES.
+Play online: https://jeddausan.github.io/lost-father/ (GitHub Pages, public). Every push to `main` tests, builds and publishes it (`.github/workflows/pages.yml`).
 Private artifact: https://claude.ai/artifact/XgK5nbwtswemURBrjmnVij. To update it, run `npm run build` and replace its files with `dist/`.
 
 ## Decisions

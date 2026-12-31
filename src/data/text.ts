@@ -64,6 +64,10 @@ export const T = {
     standing: 'Nakatayo', walking: 'Naglalakad', running: 'Tumatakbo', crouching: 'Nakayuko', sitting: 'Nakaupo', falling: 'Nasa ere',
     keys: { inventory: 'Bulsa', journal: 'Talaarawan', flashlight: 'Flashlight', crouch: 'Yumuko', sit: 'Umupo', view: 'Tanaw', hud: 'HUD' },
   },
+  touch: {
+    use: 'Gamitin', pause: 'Ihinto', turn: 'Ihiga ang phone para mas malawak ang tanaw.', turnAnyway: 'Ituloy nang patayo',
+    next: 'I-tap para ituloy', tips: 'Kaliwang hinlalaki: lumakad. Kanan: tumingin sa paligid', flashlight: '. Pindutin ang button nito para sindihan', lookSpeed: 'Bilis ng paglingon',
+  },
   /** Shown once, when a new game starts. */
   keyTips: (view: string, sit: string) => `${view}: palitan ang tanaw. ${sit}: umupo`,
   noFlashlight: 'Wala akong flashlight.',

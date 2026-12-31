@@ -1,5 +1,4 @@
 import { SPEAKERS, type Speaker } from '../data/dialogue';
-import { T } from '../data/text';
 import type { World } from '../interaction/Interactable';
 import { DialogueRun } from '../story/DialogueRun';
 import { button, el, type Screen } from './UI';
@@ -16,7 +15,7 @@ export class DialogueScreen implements Screen {
     if (!(e.target as HTMLElement).closest?.('button')) this.next();
   };
 
-  constructor(id: string, w: World, private keyLabel: string, private finished: () => void) {
+  constructor(id: string, w: World, private hint: string, private finished: () => void) {
     this.run = new DialogueRun(id, w);
     // The mouse may be captured by the game, so clicks are heard everywhere.
     addEventListener('click', this.click);
@@ -71,7 +70,7 @@ export class DialogueScreen implements Screen {
             b.prepend(el('kbd', '', String(i + 1)));
             return b;
           }))
-        : el('div', 'more', T.nextHint(this.keyLabel)),
+        : el('div', 'more', this.hint),
     );
     if (choices.length) queueMicrotask(() => this.node.querySelector('button')?.focus({ preventScroll: true }));
     this.onLine(line.who);

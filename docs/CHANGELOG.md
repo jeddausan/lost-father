@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (2026-12-31)
+- Phones and tablets: a joystick under the left thumb (push past the edge to run), dragging on the right to look, and buttons for use, crouch, sit, flashlight, view, pockets, journal and pause. They appear with the first touch and go away with the mouse or keyboard.
+- HUD, menus, notes and conversations fit a phone on its side. Held upright, it asks to be turned, or can be played as it is.
+- Phones start on Low graphics with less camera shake. Settings can change that.
+- With touch, aiming near something is enough to use it. The mouse is as exact as before.
+
 ## 1.3.0 (2026-12-31)
 - Filipino or English, chosen on the title screen or in Settings, even in the middle of a game. It covers menus, HUD, prompts, goals, thoughts, notes, journal, conversations and endings. Filipino is the default. Names, and signs in the world, stay Filipino.
 

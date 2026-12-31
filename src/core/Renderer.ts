@@ -104,7 +104,9 @@ export class Renderer {
     if (!this.s) return;
     const w = Math.max(1, innerWidth);
     const h = Math.max(1, innerHeight);
-    const dpr = Math.min(devicePixelRatio, QUALITY[this.s.quality].maxDpr) * this.s.resolutionScale;
+    // A phone's screen is small but dense: spend about a desktop window's worth of pixels on it, never more.
+    const dense = Math.min(1.75, Math.sqrt(9e5 / (w * h)));
+    const dpr = Math.min(devicePixelRatio, Math.max(dense, QUALITY[this.s.quality].maxDpr)) * this.s.resolutionScale;
     this.gl.setPixelRatio(dpr);
     this.gl.setSize(w, h, false);
     this.composer.setPixelRatio(dpr);

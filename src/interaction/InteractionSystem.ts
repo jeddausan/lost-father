@@ -10,6 +10,9 @@ export class InteractionSystem {
   focus: Interactable | null = null;
   private ray = new THREE.Raycaster();
 
+  /** Thumbs are not as steady as a mouse: a near miss counts. */
+  forgiving = false;
+
   /** head: where his eyes are. Reach is measured from there, even when the camera stands behind him. */
   update(camera: THREE.Camera, head: THREE.Vector3, list: readonly Interactable[], physics: RAPIER.World, self: RAPIER.Collider, world: World): string | null {
     this.focus = null;
@@ -26,17 +29,19 @@ export class InteractionSystem {
       if (hit) this.consider(found, item, hit.point, head, world);
     }
     // From behind him small things are hard to point at, so close counts.
-    if (!found.length && behind > 0.05) {
-      const near: { item: Interactable; at: THREE.Vector3; off: number }[] = [];
+    if (!found.length && (behind > 0.05 || this.forgiving)) {
+      const near: { item: Interactable; at: THREE.Vector3; off: number; aside: number }[] = [];
       const box = new THREE.Box3();
       for (const item of list) {
         if (!item.target.parent) continue;
-        const at = box.setFromObject(item.target).getCenter(new THREE.Vector3());
+        const middle = box.setFromObject(item.target).getCenter(new THREE.Vector3());
+        // How far the aim passes from its edge, and then from its middle.
+        const at = box.clampPoint(this.ray.ray.at(middle.distanceTo(origin), new THREE.Vector3()), new THREE.Vector3());
         if (at.distanceTo(head) > FARTHEST) continue;
         const off = at.clone().sub(origin).angleTo(direction);
-        if (off < 0.13) near.push({ item, at, off });
+        if (off < 0.09) near.push({ item, at, off, aside: middle.sub(origin).angleTo(direction) });
       }
-      for (const n of near.sort((a, b) => a.off - b.off)) {
+      for (const n of near.sort((a, b) => a.off - b.off || a.aside - b.aside)) {
         this.consider(found, n.item, n.at, head, world);
         if (found.length) break;
       }

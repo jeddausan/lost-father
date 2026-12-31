@@ -1,3 +1,4 @@
+import { isHandheld } from './device';
 import { LANGUAGES, type Language } from '../data/language';
 
 export const ACTIONS = [
@@ -84,6 +85,11 @@ export const DEFAULT_SETTINGS: SettingsData = {
   bindings: DEFAULT_BINDINGS,
 };
 
+/** Phones start with the light graphics; anyone can turn them up. */
+export function defaultSettings(handheld: boolean): SettingsData {
+  return { ...structuredClone(DEFAULT_SETTINGS), ...(handheld ? { quality: 'low' as const, cameraShake: 0.4 } : {}) };
+}
+
 /** Allowed ranges. The settings screen builds its sliders from these too. */
 export const RANGES = {
   mouseSensitivity: [0.2, 3],
@@ -104,8 +110,8 @@ export type RangeKey = keyof typeof RANGES;
 const KEY = 'lost-father.settings';
 
 /** Turn anything (old, partial, damaged) into valid settings. */
-export function sanitizeSettings(raw: unknown): SettingsData {
-  const out: SettingsData = structuredClone(DEFAULT_SETTINGS);
+export function sanitizeSettings(raw: unknown, defaults: SettingsData = DEFAULT_SETTINGS): SettingsData {
+  const out: SettingsData = structuredClone(defaults);
   if (!raw || typeof raw !== 'object') return out;
   const src = raw as Record<string, unknown>;
   for (const key of Object.keys(RANGES) as RangeKey[]) {
@@ -146,6 +152,7 @@ export function rebind(bindings: Bindings, action: Action, code: string): Bindin
 
 export class Settings {
   data: SettingsData;
+  private defaults = defaultSettings(isHandheld());
   private listeners = new Set<(s: SettingsData) => void>();
 
   constructor() {
@@ -155,7 +162,7 @@ export class Settings {
     } catch {
       raw = null; // unreadable preferences fall back to defaults
     }
-    this.data = sanitizeSettings(raw);
+    this.data = sanitizeSettings(raw, this.defaults);
   }
 
   update(patch: Partial<SettingsData>): void {
@@ -170,7 +177,7 @@ export class Settings {
 
   /** Everything but the language, which is not something to be put right. */
   reset(): void {
-    this.update({ ...structuredClone(DEFAULT_SETTINGS), language: this.data.language });
+    this.update({ ...structuredClone(this.defaults), language: this.data.language });
   }
 
   subscribe(fn: (s: SettingsData) => void): void {

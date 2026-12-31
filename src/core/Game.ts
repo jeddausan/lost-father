@@ -19,12 +19,13 @@ import { keyName } from '../ui/keys';
 import { savesScreen } from '../ui/SavesScreen';
 import { cardScreen, creditsScreen, documentScreen, endingScreen, inventoryScreen, journalScreen, pauseScreen, titleScreen } from '../ui/Screens';
 import { settingsScreen } from '../ui/SettingsScreen';
+import { TouchControls } from '../ui/TouchControls';
 import { UI, type Screen } from '../ui/UI';
 import type { Level } from '../world/Level';
 import { createLevel, LEVEL_IDS, type LevelId } from '../world/levels';
 import { AudioManager, type Cue } from './AudioManager';
 import { newGameState, type FlagValue, type GameState } from './GameState';
-import { InputManager } from './InputManager';
+import { InputManager, toggleFullscreen } from './InputManager';
 import type { Tune } from './Music';
 import { QUALITY, Renderer } from './Renderer';
 import { IndexedDbBackend, SaveManager, type SlotId } from './SaveManager';
@@ -47,6 +48,7 @@ export class Game implements World {
   private scene = new THREE.Scene();
   private audio = new AudioManager();
   private hud: Hud;
+  private touch: TouchControls;
   private torch: Flashlight;
   private interaction = new InteractionSystem();
   private physics!: RAPIER.World;
@@ -91,6 +93,7 @@ export class Game implements World {
     this.input = new InputManager(canvas);
     this.ui = new UI(uiRoot);
     this.hud = new Hud(this.ui.hud);
+    this.touch = new TouchControls(uiRoot, this.ui.hud, this.input, (a) => this.action(a), () => this.escape());
     this.renderer = new Renderer(canvas, this.scene, this.view.camera);
     this.torch = new Flashlight(this.scene);
   }
@@ -117,11 +120,16 @@ export class Game implements World {
     this.input.onAction = (a) => this.action(a);
     this.input.onEscape = () => this.escape();
     this.input.onKey = (code) => this.talking?.screen.key(code);
+    this.input.onTouch = () => this.syncMode();
+    matchMedia('(orientation: portrait)').addEventListener('change', (e) => {
+      if (e.matches && this.input.touch && this.playing) this.pause();
+    });
     this.input.onLockLost = () => {
       if (this.playing) this.pause();
     };
     this.view.onStep = (effort) => this.audio.footstep(this.level.surface(this.player.feet), effort);
-    addEventListener('pointerdown', () => this.audio.start());
+    // Phones only let sound begin as a finger lifts.
+    for (const e of ['pointerdown', 'pointerup', 'click']) addEventListener(e, () => this.audio.start());
     addEventListener('keydown', () => this.audio.start());
     document.addEventListener('visibilitychange', () => this.audio.setHidden(document.hidden));
     addEventListener('beforeunload', (e) => {
@@ -153,7 +161,7 @@ export class Game implements World {
   }
   give(id: string): void {
     if (!this.has(id)) this.state.inventory.push(id);
-    const light = id === 'flashlight' ? T.flashlightHint(keyName(this.settings.data.bindings.flashlight[0])) : '';
+    const light = id === 'flashlight' ? (this.input.touch ? T.touch.flashlight : T.flashlightHint(keyName(this.settings.data.bindings.flashlight[0]))) : '';
     this.notify(`${ITEMS[id].name}${light}`);
     this.progress();
     void this.autosave();
@@ -201,7 +209,7 @@ export class Game implements World {
   }
   talk(id: string, npc?: Npc): void {
     if (this.talking) return;
-    const screen = new DialogueScreen(id, this, keyName(this.settings.data.bindings.interact[0]), () => {
+    const screen = new DialogueScreen(id, this, this.input.touch ? T.touch.next : T.nextHint(keyName(this.settings.data.bindings.interact[0])), () => {
       this.talking = null;
       npc?.release();
       this.ui.pop(screen);
@@ -286,6 +294,7 @@ export class Game implements World {
       { label: T.title.newGame, run: () => void this.askNewGame() },
       { label: T.title.load, disabled: !latest, run: () => this.openLoad() },
       { label: T.title.settings, run: () => this.openSettings() },
+      ...(this.input.touch && document.fullscreenEnabled ? [{ label: T.settings.fullscreen, run: () => void toggleFullscreen().catch(() => undefined) }] : []),
       { label: T.title.credits, run: () => this.ui.push(creditsScreen(this.ui)) },
     ], this.language, (language) => this.settings.update({ language }));
   }
@@ -296,6 +305,7 @@ export class Game implements World {
     setLanguage(language);
     this.ui.hud.replaceChildren();
     this.hud = new Hud(this.ui.hud);
+    this.touch.relabel();
     if (this.inGame) {
       this.note();
       this.enter();
@@ -327,7 +337,7 @@ export class Game implements World {
     setTimeout(() => {
       this.ui.pop(card);
       const { view, sit } = this.settings.data.bindings;
-      this.notify(T.keyTips(keyName(view[0]), keyName(sit[0])));
+      this.notify(this.input.touch ? T.touch.tips : T.keyTips(keyName(view[0]), keyName(sit[0])));
     }, 3200);
   }
 
@@ -341,7 +351,7 @@ export class Game implements World {
     this.view.pitch = p?.pitch ?? 0;
     this.view.snap(this.player);
     this.seat = null;
-    this.crouchOn = this.settings.data.toggleCrouch && !!p?.crouched;
+    this.crouchOn = this.stickyCrouch && !!p?.crouched;
     this.runOn = false;
     this.torch.on = this.state.flashlightOn;
     this.bank = this.sinceSave = this.sinceFooting = 0;
@@ -423,6 +433,11 @@ export class Game implements World {
     this.think(ITEMS[id].use!.thought);
   }
 
+  /** One press to crouch and one to rise, as a button on glass cannot be held while looking about. */
+  private get stickyCrouch(): boolean {
+    return this.input.touch || this.settings.data.toggleCrouch;
+  }
+
   private action(a: Action): void {
     const top = this.ui.top?.name;
     if (!this.inGame) return;
@@ -451,7 +466,7 @@ export class Game implements World {
       else if (focus?.minor) focus.interact(this);
       else if (this.player.grounded) this.sit({ ...this.player.feet, yaw: this.view.yaw + Math.PI, floor: true });
     }
-    else if (a === 'crouch') this.crouchOn = this.settings.data.toggleCrouch && !this.crouchOn;
+    else if (a === 'crouch') this.crouchOn = this.stickyCrouch && !this.crouchOn;
     else if (a === 'run') this.runOn = this.settings.data.toggleRun && !this.runOn;
     else if (a === 'flashlight') {
       if (!this.has('flashlight')) return this.notify(T.noFlashlight);
@@ -468,6 +483,9 @@ export class Game implements World {
   private syncMode(): void {
     const playing = this.playing;
     this.hud.setVisible(playing, this.previewing);
+    document.body.classList.toggle('touching', this.input.touch);
+    this.touch.setVisible(playing && this.input.touch);
+    this.interaction.forgiving = this.input.touch;
     // Mouse look is kept through a conversation, and let go only when there is an answer to click.
     const keep = this.ui.top?.name === 'dialogue' && !this.talking?.screen.asking;
     if (this.input.enabled !== playing) {
@@ -482,7 +500,7 @@ export class Game implements World {
   private applySettings(s: SettingsData): void {
     if (s.language !== this.language) this.translate(s.language);
     this.input.bindings = s.bindings;
-    if (!s.toggleCrouch) this.crouchOn = false;
+    if (!this.stickyCrouch) this.crouchOn = false;
     if (!s.toggleRun) this.runOn = false;
     this.view.apply(s);
     this.renderer.apply(s);
@@ -661,10 +679,10 @@ export class Game implements World {
     view.look(look.dx, look.dy);
     const axis = (plus: Action, minus: Action) => Number(input.held(plus)) - Number(input.held(minus));
     const intent = {
-      strafe: axis('right', 'left'),
-      forward: axis('forward', 'back'),
-      run: settings.data.toggleRun ? this.runOn : input.held('run'),
-      crouch: settings.data.toggleCrouch ? this.crouchOn : input.held('crouch'),
+      strafe: axis('right', 'left') + input.push.strafe,
+      forward: axis('forward', 'back') + input.push.forward,
+      run: input.push.run || (settings.data.toggleRun ? this.runOn : input.held('run')),
+      crouch: this.stickyCrouch ? this.crouchOn : input.held('crouch'),
       yaw: view.yaw,
     };
     if (this.seat) {
@@ -694,7 +712,8 @@ export class Game implements World {
     view.camera.updateMatrixWorld();
     const label = this.interaction.update(view.camera, view.head, this.level.interactables, this.physics, this.player.collider, this);
     this.hud.setPrompt(keyName(settings.data.bindings.interact[0]), label ?? (this.seat ? T.verbs.stand : null));
-    this.hud.setHint(!input.locked);
+    this.hud.setHint(!input.locked && !input.touch);
+    if (input.touch) this.touch.show({ prompt: !!label || !!this.seat, crouched: this.player.crouched, sitting: !!this.seat, lit: this.torch.on, flashlight: this.has('flashlight') });
 
     this.state.playSeconds += dt;
     this.sinceSave += dt;

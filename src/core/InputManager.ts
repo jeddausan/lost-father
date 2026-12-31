@@ -1,7 +1,9 @@
+import { REST, type Push } from '../ui/stick';
+import { isHandheld } from './device';
 import { ACTIONS, type Action, type Bindings } from './Settings';
 
 /**
- * Keyboard and mouse. Mouse look uses pointer lock, and falls back to
+ * Keyboard, mouse and touch, whichever was used last. Mouse look uses pointer lock, and falls back to
  * click-and-drag where the browser refuses the lock.
  */
 export class InputManager {
@@ -14,6 +16,11 @@ export class InputManager {
   /** While true, every key goes to `capture` (used by the rebind screen). */
   capture: ((code: string) => void) | null = null;
   enabled = false;
+  /** Being played with fingers. */
+  touch = isHandheld();
+  onTouch: () => void = () => {};
+  /** The on-screen joystick. */
+  push: Push = REST;
 
   private down = new Set<string>();
   private dx = 0;
@@ -24,6 +31,7 @@ export class InputManager {
 
   constructor(private canvas: HTMLCanvasElement) {
     addEventListener('keydown', this.keydown);
+    addEventListener('pointerdown', (e) => this.setTouch(e.pointerType === 'touch'), true);
     addEventListener('keyup', (e) => this.down.delete(e.code));
     addEventListener('blur', () => this.clear());
     addEventListener('mousemove', (e) => {
@@ -47,11 +55,25 @@ export class InputManager {
     });
   }
 
+  private setTouch(on: boolean): void {
+    if (on === this.touch) return;
+    this.touch = on;
+    this.push = REST;
+    this.onTouch();
+  }
+
+  /** Turn the view, in mouse pixels. */
+  turn(dx: number, dy: number): void {
+    this.dx += dx;
+    this.dy += dy;
+  }
+
   get locked(): boolean {
     return document.pointerLockElement === this.canvas;
   }
 
   lock(): void {
+    if (this.touch) return;
     // Rejected if asked too soon after Esc; the next click tries again.
     try {
       Promise.resolve(this.canvas.requestPointerLock()).catch(() => undefined);
@@ -69,6 +91,7 @@ export class InputManager {
   clear(): void {
     this.down.clear();
     this.dx = this.dy = 0;
+    this.push = REST;
     this.dragging = false;
   }
 
@@ -91,6 +114,7 @@ export class InputManager {
   }
 
   private keydown = (e: KeyboardEvent): void => {
+    this.setTouch(false);
     if (this.capture) {
       e.preventDefault();
       e.stopPropagation();
@@ -117,6 +141,9 @@ export async function toggleFullscreen(): Promise<void> {
     return;
   }
   await document.documentElement.requestFullscreen();
+  // Phones only; everywhere else this is refused, which is fine.
+  const turn = screen.orientation as unknown as { lock?: (way: string) => Promise<void> } | undefined;
+  await turn?.lock?.('landscape').catch(() => undefined);
   const kb = (navigator as { keyboard?: { lock?: (keys: string[]) => Promise<void> } }).keyboard;
   await kb?.lock?.(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyE', 'KeyJ', 'ControlLeft', 'Tab']).catch(() => undefined);
 }

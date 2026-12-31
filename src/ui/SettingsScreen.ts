@@ -79,7 +79,7 @@ export function settingsScreen(ui: UI, settings: Settings, input: InputManager):
       el('label', 'setting', el('span', '', S.language), language),
       group(S.camera,
         toggle(S.thirdPerson, 'thirdPerson'),
-        slider(S.sensitivity, 'mouseSensitivity'),
+        slider(input.touch ? T.touch.lookSpeed : S.sensitivity, 'mouseSensitivity'),
         toggle(S.invertY, 'invertY'),
         slider(S.fov, 'fov', (v) => `${Math.round(v)}°`),
         slider(S.shake, 'cameraShake'),
@@ -88,25 +88,24 @@ export function settingsScreen(ui: UI, settings: Settings, input: InputManager):
         slider(S.vignette, 'vignette'),
         toggle(S.blur, 'motionBlur'),
       ),
-      group(S.screen, toggle(S.hudOn, 'hud'), toggle(S.stats, 'stats'), toggle(S.compass, 'compass'), toggle(S.keyHints, 'keyHints'), toggle(S.showFps, 'showFps')),
+      group(S.screen, toggle(S.hudOn, 'hud'), toggle(S.stats, 'stats'), toggle(S.compass, 'compass'), ...(input.touch ? [] : [toggle(S.keyHints, 'keyHints')]), toggle(S.showFps, 'showFps')),
       group(S.sound, slider(S.master, 'masterVolume'), slider(S.music, 'musicVolume'), slider(S.sfx, 'sfxVolume')),
       group(S.graphics,
         el('label', 'setting', el('span', '', S.quality), quality),
         slider(S.resolution, 'resolutionScale'),
         slider(S.brightness, 'brightness'),
-        el('div', 'setting', el('span', '', S.fullscreen), button(S.toggleFullscreen, () => void toggleFullscreen().catch(() => undefined), 'key')),
+        ...(input.touch && !document.fullscreenEnabled ? [] : [el('div', 'setting', el('span', '', S.fullscreen), button(S.toggleFullscreen, () => void toggleFullscreen().catch(() => undefined), 'key'))]),
       ),
       group(S.access,
         el('div', 'setting', el('span', '', S.effectsOff), button(S.effectsOffYes, () => {
           settings.update({ cameraShake: 0, fisheye: 0, filmGrain: 0, vignette: 0, motionBlur: false });
           render();
         }, 'key')),
-        toggle(S.toggleCrouch, 'toggleCrouch'),
-        toggle(S.toggleRun, 'toggleRun'),
+        ...(input.touch ? [] : [toggle(S.toggleCrouch, 'toggleCrouch'), toggle(S.toggleRun, 'toggleRun')]),
         toggle(S.crosshair, 'crosshair'),
         slider(S.textScale, 'textScale'),
       ),
-      group(S.controls, ...keys, el('p', 'note', S.ctrlNote)),
+      ...(input.touch ? [] : [group(S.controls, ...keys, el('p', 'note', S.ctrlNote))]),
     );
     body.scrollTop = scroll;
   };

@@ -64,6 +64,10 @@ export const TEXT: typeof T = {
     standing: 'Standing', walking: 'Walking', running: 'Running', crouching: 'Crouching', sitting: 'Sitting', falling: 'In the air',
     keys: { inventory: 'Pockets', journal: 'Journal', flashlight: 'Flashlight', crouch: 'Crouch', sit: 'Sit', view: 'View', hud: 'HUD' },
   },
+  touch: {
+    use: 'Use', pause: 'Pause', turn: 'Turn your phone sideways for a wider view.', turnAnyway: 'Play upright anyway',
+    next: 'Tap to continue', tips: 'Left thumb: walk. Right thumb: look around', flashlight: '. Tap its button to turn it on', lookSpeed: 'Turning speed',
+  },
   keyTips: (view, sit) => `${view}: change view. ${sit}: sit`,
   noFlashlight: 'I don’t have a flashlight.',
   flashlightHint: (key) => `. Press ${key} to turn it on`,

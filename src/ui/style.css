@@ -150,3 +150,79 @@ h1 { font-size: clamp(3rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.015e
 @media (prefers-reduced-motion: reduce) { *, .objective.on, .notice { animation: none; transition: none; } }
 
 * { scrollbar-width: thin; scrollbar-color: rgb(140 130 115 / .55) transparent; }
+
+/* --- touch ------------------------------------------------------------ */
+:root { --l: max(1rem, env(safe-area-inset-left)); --r: max(1rem, env(safe-area-inset-right)); --t: max(.8rem, env(safe-area-inset-top)); --b: max(1rem, env(safe-area-inset-bottom)); }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+button, select, input { touch-action: manipulation; }
+.touch { position: fixed; inset: 0; display: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.touch.on { display: block; }
+.stick { position: absolute; left: 0; top: 0; width: 104px; height: 104px; margin: -52px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .4); background: rgb(var(--night) / .22); translate: calc(var(--l) + 76px) calc(100dvh - var(--b) - 72px); opacity: .6; pointer-events: none; }
+.stick.held { opacity: 1; }
+.stick.run { border-color: var(--lamp); }
+.stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: rgb(255 255 255 / .55); }
+.taps { position: absolute; right: var(--r); display: flex; }
+.taps.top { top: var(--t); gap: .7rem; }
+.taps.side { bottom: var(--b); width: 164px; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: .7rem 1rem; }
+.tap { display: grid; justify-items: center; gap: .1rem; min-width: 46px; font-size: 11px; line-height: 1.2; color: var(--ink); text-shadow: 0 1px 3px #000; }
+.tap[hidden] { display: none; }
+.tap b { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgb(var(--night) / .5); border: 1px solid rgb(255 255 255 / .35); }
+.tap svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tap.held b { background: rgb(255 255 255 / .85); color: rgb(var(--night)); }
+.tap.interact b { width: 72px; height: 72px; opacity: .55; }
+.tap.interact svg { width: 34px; }
+.tap.interact.ready b { opacity: 1; background: var(--lamp); color: #2a1c0e; border-color: transparent; }
+.tap.down b { scale: .92; }
+
+/* The corners belong to the thumbs, so the HUD gathers at the top. */
+.touching .keys, .touching .prompt kbd { display: none; }
+.touching .objective { left: var(--l); top: var(--t); max-width: 15rem; font-size: 1rem; }
+.touching .stats { left: var(--l); right: auto; top: calc(var(--t) + 3.2rem); width: 13rem; padding: .4rem .6rem; font-size: .82rem; }
+.touching .stats dl { gap: 0; }
+.touching .compass { top: var(--t); width: 11rem; margin-left: -5.5rem; }
+.touching .status { left: 50%; bottom: auto; top: calc(var(--t) + 2.1rem); transform: translateX(-50%); justify-items: center; gap: 0; font-size: .85rem; }
+.touching .status .breath { font-size: .8rem; }
+.touching .status b { width: 5rem; }
+.touching .thought { width: min(26rem, 52vw); font-size: 1.15rem; bottom: 9%; }
+.touching .notices { width: min(24rem, 50vw); font-size: 1rem; bottom: 5%; }
+.touching .hud.preview .stats { left: auto; right: var(--r); top: var(--t); }
+.touching .hud.preview .compass { display: none; }
+.touching .layer { padding: var(--t) var(--r) var(--b) var(--l); }
+.touching .panel { overflow-y: auto; }
+.touching .menu button { min-height: 44px; }
+.touching input[type=checkbox] { width: 28px; height: 28px; }
+.touching input[type=range] { min-height: 36px; }
+
+.turn { display: none; }
+@media (orientation: portrait) {
+  .touching .turn:not(.skip) { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 2rem; text-align: center; background: rgb(13 16 20 / .94); font: 1.4rem/1.4 var(--serif); }
+  .turn button { font: 1rem var(--sans); min-height: 44px; }
+  .touching .taps.top { gap: .4rem; }
+  .touching .objective { top: calc(var(--t) + 5rem); }
+  .touching .stats { top: calc(var(--t) + 8.2rem); }
+  .touching .compass { left: var(--l); margin-left: 0; width: 8rem; }
+  .touching .status { left: calc(var(--l) + 4rem); }
+  .touching .thought, .touching .notices { width: 88vw; bottom: 34%; }
+}
+/* A phone on its side: little height, plenty of width. */
+@media (max-height: 520px) {
+  :root { font-size: calc(14px * var(--text)); }
+  h1 { font-size: 2.9rem; }
+  h2 { font-size: 1.4rem; }
+  .tagline { margin: .4rem 0 .9rem; }
+  .title-card { padding-left: 1.5rem; }
+  .menu { display: grid; grid-template-columns: auto auto; column-gap: 2.5rem; justify-content: start; justify-items: start; }
+  .languages { margin-top: .8rem; }
+  .languages button { min-height: 40px; }
+  .panel { padding: 1.2rem 1.4rem; gap: .8rem; }
+  .settings .panel { padding: 1rem 1.2rem; width: min(30rem, 58vw); }
+  .paper { width: min(40rem, 100%); padding: 1.4rem 1.8rem 1rem; font-size: 1.15rem; gap: .5rem; }
+  .paper.photo { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 1.5rem; }
+  .paper.map svg { max-height: 46vh; }
+  .layer.dialogue { padding-bottom: 1rem; }
+  .talk { min-height: 8rem; }
+  .talk .words { font-size: 1.3rem; }
+  .ending-text { gap: .35rem; max-height: 100%; overflow-y: auto; }
+  .ending-text h1 { font-size: 2.2rem; }
+  .ending-text button { margin-top: .5rem; min-height: 40px; }
+}
